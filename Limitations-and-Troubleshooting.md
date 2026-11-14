@@ -1,7 +1,7 @@
 # Limitations and troubleshooting
 
 ## Current boundaries
-Single-document ASCII editing with panned long lines is implemented. No user-facing undo/redo, editor search, substitution, visual selection, general operator-motion grammar, macros, splits, syntax highlighting, or Unicode handling is wired up.
+Single-document editing with panned long lines is implemented: ISO/ASCII in XVI2 and PETSCII/VTUI in XVI. No user-facing undo/redo, editor search, substitution, visual selection, general operator-motion grammar, macros, splits, syntax highlighting, or Unicode handling is wired up.
 
 Return opens a new blank line below and enters replace mode. It does not generally split the current line. Save-and-quit can exit after write failure; separate save and quit.
 
@@ -17,14 +17,17 @@ The fixed memory store limits capacity. Save-time .swp handling is not completed
 | File exists | Use a new name, or deliberately force overwrite |
 | Unsaved changes | Save before opening/clearing/quitting |
 | File too big | Prefix may be truncated; do not overwrite original |
-| Wrong symbols | ASCII normalization and C64 display substitutions |
+| Wrong symbols | Confirm ISO/ASCII versus PETSCII frontend; VTUI control bytes display as spaces |
 | Black screen or artifacts | Try L in NAV, record reproduction, inspect saved copy independently |
-| Skipped tests | Both X16 and both VICE environment variables |
+| Skipped tests | X16EMU and X16ROM |
 | Emulator failure | Matching ROM, executable, SDL2, ROM directory and runner diagnostics |
 
 If saving failed, preserve and inspect the current filename and .swp before retrying. A displayed screen does not prove disk contents; reopen a copy.
 
-The source takes precedence over historical quick-help wording. Fixed “76-column maximum” statements are stale: 76 is X16 viewport width, and C64 uses 40. Historical comments and attic files do not establish supported platforms or features.
+The source takes precedence over historical quick-help wording. Fixed “76-column maximum” statements are stale: 76 is the X16 viewport width. XVI/VTUI has an explicit 8 KiB text arena. Historical comments and attic files do not establish supported platforms or features.
+
+
+For our cross-platform vi clone, use [p8vi](https://github.com/retrodores/p8vi).
 
 ---
-Documented 14 November 2026 against [fc1f336](https://github.com/retrodores/XVI/commit/fc1f3363760eeefeff277129d5106fedc6c8fac2). [Source reference](https://github.com/retrodores/XVI/blob/fc1f3363760eeefeff277129d5106fedc6c8fac2/src/xvi2.p8).
+Documented 14 November 2026 against [49ca6b8](https://github.com/retrodores/XVI/commit/49ca6b894a8933004441a9372ed1bfd5a82d3ac4). [Source reference](https://github.com/retrodores/XVI/blob/49ca6b894a8933004441a9372ed1bfd5a82d3ac4/src/xvi2.p8).

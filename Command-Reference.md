@@ -40,7 +40,7 @@ Only `nG` and `ndd` are explicit count uses. There is no general operator/motion
 | `o` / `O` | New line below / above, then replace mode |
 | `s` | Inserts one space and returns to NAV; not Vim substitute |
 
-Insert accepts printable bytes 32–126. Insert Backspace deletes leftward without joining the preceding line. Replace Backspace moves left; Delete code 127 deletes. Host key mapping depends on the emulator.
+XVI2 accepts printable ASCII bytes 32–126. The VTUI frontend accepts printable PETSCII and graphics bytes while normalizing command letters to the same key names. Insert Backspace deletes leftward without joining the preceding line. Replace Backspace moves left; Delete code 127 deletes. Host key mapping depends on the emulator.
 
 ## Colon commands
 
@@ -64,10 +64,11 @@ Insert accepts printable bytes 32–126. Insert Backspace deletes leftward witho
 
 A failed forced open preserves a dirty buffer, but a failed open on a clean buffer can fall through to an empty document. Save valuable content first.
 
-The prompt has 60 bytes of storage and additionally limits typed input to screen width minus two. Backspace edits the prompt; Escape cancels.
+The prompt has 60 bytes of storage and currently accepts up to 58 command bytes. Backspace edits the prompt; Escape cancels.
 
 ## Status
 Mode and document information appear in the status area. Historical notes mention Ctrl+G verbose status, but that branch is after the non-terminating main loop in this revision; do not rely on it as an active command.
 
+
 ---
-Documented 14 November 2026 against [fc1f336](https://github.com/retrodores/XVI/commit/fc1f3363760eeefeff277129d5106fedc6c8fac2). [Source reference](https://github.com/retrodores/XVI/blob/fc1f3363760eeefeff277129d5106fedc6c8fac2/src/xvi2.p8).
+Documented 14 November 2026 against [49ca6b8](https://github.com/retrodores/XVI/commit/49ca6b894a8933004441a9372ed1bfd5a82d3ac4). [Source reference](https://github.com/retrodores/XVI/blob/49ca6b894a8933004441a9372ed1bfd5a82d3ac4/src/xvi2.p8).

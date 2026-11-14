@@ -9,7 +9,9 @@
 | src/buffer.p8 | Common buffer interface, marks, change tracking, searches, undo metadata |
 | src/gapbuffer.p8 | Contiguous store merged into buffer |
 | src/fastmem.p8 | Native scan helpers |
-| src/cx16 and src/c64 | Platform screen/cursor/keyboard/disk and memory bindings |
+| src/cx16 | ISO/ASCII X16 renderer, cursor, keyboard and disk helpers |
+| src/vtui | PETSCII/VTUI X16 frontend, binary, bindings and charset patch |
+| src/xvi.p8 | PETSCII entrypoint importing the shared src/xvi2.p8 command engine |
 | t | TAP programs, wrappers, adapters, runners |
 | samples | Text examples/fixtures |
 | attic | Historical material excluded from active build |
@@ -50,7 +52,18 @@ fetch gives a padded window; commit writes it back. Direct insert/delete methods
 ## Unconnected facilities
 Store undo is a bounded single-change log with grouping and reversal/redo; undo_lost reports overflow. The editor does not allocate/connect it to user commands. sync/recover hooks do not establish crash recovery.
 
-Comments mention a page store, but no active pagestore implementation is present. New platforms must provide the current plat/cursor and memory bindings; new stores must fulfill the buffer interface.
+Comments mention a page store, but no active pagestore implementation is present. New X16 frontends implement the current plat/cursor and memory bindings; new stores must fulfill the buffer interface. Cross-platform work belongs in [p8vi](https://github.com/retrodores/p8vi).
+
+
+
+## Encoding and memory selection
+plat.PETSCII selects document normalization and line separators. command_key
+normalizes command letters; raw getkey keeps inserted text in the selected
+encoding. show_text draws document bytes separately from canonical UI strings.
+
+XVI2 uses program-end-to-$9f00 text memory. XVI reserves $6800..$87ff for 8 KiB of
+text and embeds the maintained VTUI binary at $8800..$8c14. Its compiler BSS
+follows the binary. No saved document is reconstructed from VRAM.
 
 ---
-Documented 14 November 2026 against [fc1f336](https://github.com/retrodores/XVI/commit/fc1f3363760eeefeff277129d5106fedc6c8fac2). [Source reference](https://github.com/retrodores/XVI/blob/fc1f3363760eeefeff277129d5106fedc6c8fac2/src/buffer.p8).
+Documented 14 November 2026 against [49ca6b8](https://github.com/retrodores/XVI/commit/49ca6b894a8933004441a9372ed1bfd5a82d3ac4). [Source reference](https://github.com/retrodores/XVI/blob/49ca6b894a8933004441a9372ed1bfd5a82d3ac4/src/buffer.p8).

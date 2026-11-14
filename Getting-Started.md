@@ -1,7 +1,7 @@
 # Getting started
 
 ## Choose your build
-Use the X16 binary for Commander X16 and the C64 binary for Commodore 64. Local builds both produce a file named `xvi2.prg`, so keep track of the target.
+Choose XVI2 (`xvi2.prg`, ISO/ASCII) or XVI (`xvi.prg`, PETSCII/VTUI). Both run on Commander X16. VTUI is embedded in the latter PRG. For other platforms, see [p8vi](https://github.com/retrodores/p8vi).
 
 On Windows, from the installed x16emu directory with its matching ROM:
 
@@ -19,7 +19,7 @@ Use an emulator-accessible filesystem or disk for text files. A host Windows pat
 5. Check for a write error.
 6. Enter `:q`, then Return.
 
-On C64, RUN/STOP or the left-arrow key acts as Escape.
+The VTUI frontend uses the same command engine, with PETSCII input preserved during editing. See [VTUI XVI](VTUI-XVI) for its encoding and 8 KiB text limit.
 
 ## Open and edit
 Use `:e hello.txt` to load an existing file. Normal open refuses to replace dirty content. Save first; use forced open only if discarding content is intentional.
@@ -36,5 +36,6 @@ Return during insertion or replacement commits the line, opens a blank line belo
 
 New buffers have no filename. First use `:w filename`; later `:w` saves to that name. Prefer a separate save and quit; see [Command reference](Command-Reference).
 
+
 ---
-Documented 14 November 2026 against [fc1f336](https://github.com/retrodores/XVI/commit/fc1f3363760eeefeff277129d5106fedc6c8fac2). [Source reference](https://github.com/retrodores/XVI/blob/fc1f3363760eeefeff277129d5106fedc6c8fac2/README.md).
+Documented 14 November 2026 against [49ca6b8](https://github.com/retrodores/XVI/commit/49ca6b894a8933004441a9372ed1bfd5a82d3ac4). [Source reference](https://github.com/retrodores/XVI/blob/49ca6b894a8933004441a9372ed1bfd5a82d3ac4/README.md).

@@ -1,13 +1,17 @@
 # XVI2
-XVI2 is a vi-style text editor written in Prog8 for the **Commander X16** and **Commodore 64**. It has modal editing, file loading/saving, line copy/paste, and horizontal panning.
+XVI2 is a vi-style text editor written in Prog8 for the **Commander X16**. It has modal editing, file loading/saving, line copy/paste, and horizontal panning. XVI2 is the ISO/ASCII frontend; the restored XVI uses PETSCII/VTUI with an 8 KiB gap buffer, replacing the historical screen-only document.
 
-The splash identifies it as **2.0.RC-0**; older help calls it pre-alpha. Treat it as development software rather than a completed Vim implementation.
+For our Prog8 vi clone focused on cross-platform use, see [p8vi](https://github.com/retrodores/p8vi). This repository now focuses on X16.
+
+The default XVI2 splash identifies it as **2.0.RC-0**; older help calls it pre-alpha. Treat it as development software rather than a completed Vim implementation.
 
 ## User guide
 - [Getting started](Getting-Started)
 - [Command reference](Command-Reference)
 - [Files and text format](Files-and-Text-Format)
-- [Platforms](Platforms)
+- [X16 frontends](Platforms)
+- [PETSCII / VTUI XVI](VTUI-XVI)
+- [VTUI binary interface](VTUI-Interface)
 - [Limitations and troubleshooting](Limitations-and-Troubleshooting)
 
 ## Developer guide
@@ -21,5 +25,6 @@ The wiki follows the implementation, including differences from Vim. Editor undo
 
 [Repository](https://github.com/retrodores/XVI) · [P8UG](https://p8ug.org/) · [Prog8 documentation](https://prog8.readthedocs.io/)
 
+
 ---
-Documented 14 November 2026 against [fc1f336](https://github.com/retrodores/XVI/commit/fc1f3363760eeefeff277129d5106fedc6c8fac2). [Source reference](https://github.com/retrodores/XVI/blob/fc1f3363760eeefeff277129d5106fedc6c8fac2/README.md).
+Documented 14 November 2026 against [49ca6b8](https://github.com/retrodores/XVI/commit/49ca6b894a8933004441a9372ed1bfd5a82d3ac4). [Source reference](https://github.com/retrodores/XVI/blob/49ca6b894a8933004441a9372ed1bfd5a82d3ac4/README.md).

@@ -1,32 +1,31 @@
-# Platforms
+# Commander X16 frontends
 
-| Detail | Commander X16 | Commodore 64 |
+This repository focuses on Commander X16. The C64 source, VICE runners and build
+jobs have been removed. For our Prog8 vi clone focused on cross-platform use,
+see [p8vi](https://github.com/retrodores/p8vi).
+
+| Detail | XVI2 | XVI / VTUI |
 |---|---|---|
-| Build target | `cx16` | `c64` |
-| Screen columns | 80 | 40 |
-| Text columns | 76 | 40 |
-| Text rows | 56, rows 2–57 | 23, rows 1–23 |
-| Footer row | 59 | 24 |
-| Line numbers | Enabled | Disabled |
-| Exclusive text-memory top | `$9f00` | `$cfe0` |
-| Escape | Escape | RUN/STOP or left-arrow |
+| Entry | src/xvi2.p8 | src/xvi.p8 |
+| Build | make build | make vtui |
+| Output | xvi2.prg | xvi.prg |
+| Text | ISO/ASCII | PETSCII |
+| Display | X16 text/VERA routines | Maintained VTUI binary |
+| Document | Gap buffer | Gap buffer, 8 KiB |
+| Geometry | 80 columns, 76 text columns, 56 text rows | Same |
+| Commands | Shared engine | Shared engine |
 
-Both use the shared editor/document/gap store and target-specific `xvi_platform.p8` and `fastmem_platform.p8`.
+Both use X16 Escape, cursor keys and ROM/DOS services. VTUI command letters/UI
+strings are translated separately from document input: graphics bytes stay raw
+PETSCII. Control bytes in a file are preserved but displayed as spaces rather
+than executed. It is not an arbitrary color/control-stream interpreter.
 
-## X16
-Uses ISO text mode, text/ROM output, and VERA text-memory scrolling. Cursor colors are inverted; exit disables ISO mode. The documented headless emulator is x16emu r49 with its matching ROM.
+The X16 renderer is kept separate for testing and to support the two X16
+frontends. It is not a cross-machine portability commitment.
 
-## C64
-Writes screen memory directly to avoid CHROUT scrolling and linked rows. ASCII maps to lowercase screen codes; keyboard input maps back to ASCII.
-
-Some ASCII glyphs are approximations: backslash displays as a pound sign, caret as an up arrow, braces as parentheses, tilde as a hyphen. The underlying stored ASCII remains distinct.
-
-Key mappings include C= + @ for underscore, Shift + minus for vertical bar, Shift + up-arrow for tilde, Shift + plus for left brace, Shift + @ for right brace, and Shift + asterisk for backtick. Emulator host mappings may differ.
-
-File names are translated to PETSCII. Drive status is read after writes close. There is no editor command to change drive.
-
-## Other platforms
-Current editor build and CI targets are X16/C64. Comments mentioning VIC-20 or titles mentioning OtterX do not establish a validated build for those machines. No active VIC-20, C128, PET, Amiga, or OtterX platform directory is supplied.
+The original screen-only VTUI source remains in attic/xvi.p8; the modern
+src/xvi.p8 shares XVI2's command/document engine and selects src/vtui modules.
+See [VTUI XVI](VTUI-XVI) and [binary interface](VTUI-Interface).
 
 ---
-Documented 14 November 2026 against [fc1f336](https://github.com/retrodores/XVI/commit/fc1f3363760eeefeff277129d5106fedc6c8fac2). [Source reference](https://github.com/retrodores/XVI/blob/fc1f3363760eeefeff277129d5106fedc6c8fac2/src/c64/xvi_platform.p8).
+Documented 14 November 2026 against [49ca6b8](https://github.com/retrodores/XVI/commit/49ca6b894a8933004441a9372ed1bfd5a82d3ac4). [Source reference](https://github.com/retrodores/XVI/blob/49ca6b894a8933004441a9372ed1bfd5a82d3ac4/src/cx16/xvi_platform.p8).

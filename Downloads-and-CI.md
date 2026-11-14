@@ -1,34 +1,42 @@
 # Downloads and CI
 
-[Build workflow](https://github.com/retrodores/XVI/actions/workflows/build.yml) runs on master pushes, pull requests, manual dispatch, and pushed `draft-*` tags.
+The [Build workflow](https://github.com/retrodores/XVI/actions/workflows/build.yml)
+runs on master pushes, pull requests, manual dispatch and draft-* tags.
 
-## Artifacts
-Ubuntu 24.04 jobs independently build cx16 and c64 using Java 21, checksum-verified BETA3, 64tass, and -noopt.
+## X16 artifacts
 
 | Artifact | Contents |
 |---|---|
-| xvi2-cx16-prog8-14.0-BETA3 | X16 XVI2.PRG |
-| xvi2-c64-prog8-14.0-BETA3 | C64 XVI2.PRG |
+| xvi2-cx16-prog8-14.0-BETA3 | XVI2.PRG, ISO/ASCII |
+| xvi-cx16-prog8-14.0-BETA3 | XVI.PRG, PETSCII/VTUI |
 
-Choose a successful run and download the proper target artifact. Both contain the same filename, so extract separately. GitHub may require login to download artifacts.
+Both target Commander X16. No C64 artifact is built. The workflow uses Ubuntu
+24.04, Java 21, 64tass and checksum-pinned Prog8 BETA3 with -noopt. It reproduces
+the maintained VTUI binary from the pinned archive plus the charset extension
+and compares the result with the checked-in binary.
 
-## Draft releases
-A fresh pushed `draft-*` tag triggers the release job after both builds and all three test backends succeed. It creates **one draft prerelease** with:
+## Draft prereleases
+
+A pushed fresh draft-* tag creates one draft prerelease after both frontend
+builds and VM/X16 test jobs succeed. Assets:
 
 - XVI2-X16.PRG
-- XVI2-C64.PRG
+- XVI-VTUI-X16.PRG
 - SHA256SUMS.txt
 
-A maintainer reviews and publishes the draft. A draft is not a public stable release. Consult [Releases](https://github.com/retrodores/XVI/releases) for actual availability.
+Both PRGs embed their dependencies; no separate VTUI download is required.
+A maintainer reviews/publishes a draft. Check the repository's Releases page
+for actual public availability.
 
-Maintainer example:
+## Validation boundaries
 
-```sh
-git tag draft-your-build-name COMMIT_SHA
-git push origin draft-your-build-name
-```
+Focused suites execute in Prog8 VM and headless x16emu. The VTUI suite adds
+native file-round-trip and render/scan checks. This does not establish complete
+interactive editor UI, arbitrary control-stream rendering, or real-hardware
+coverage.
 
-Release creation has contents-write permission; ordinary build/test jobs have read permission. Passing CI establishes native compilation and focused tests, not full editor UI, disk-I/O, or real-hardware validation.
+For cross-platform vi binaries and development, see
+[p8vi](https://github.com/retrodores/p8vi).
 
 ---
-Documented 14 November 2026 against [fc1f336](https://github.com/retrodores/XVI/commit/fc1f3363760eeefeff277129d5106fedc6c8fac2). [Source reference](https://github.com/retrodores/XVI/blob/fc1f3363760eeefeff277129d5106fedc6c8fac2/.github/workflows/build.yml).
+Documented 14 November 2026 against [49ca6b8](https://github.com/retrodores/XVI/commit/49ca6b894a8933004441a9372ed1bfd5a82d3ac4). [Source reference](https://github.com/retrodores/XVI/blob/49ca6b894a8933004441a9372ed1bfd5a82d3ac4/.github/workflows/build.yml).
