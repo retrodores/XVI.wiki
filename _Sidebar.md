@@ -13,3 +13,5 @@
 - [Testing](Testing)
 - [Limitations and Troubleshooting](Limitations-and-Troubleshooting)
 - [Contributing](Contributing)
+
+* [Detected banked RAM](Banked-RAM)

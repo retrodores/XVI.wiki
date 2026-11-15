@@ -4,66 +4,66 @@
 
 | Source | Responsibility |
 |---|---|
-| src/xvi2.p8 | Startup, key dispatcher, colon parser, rendering, save orchestration |
-| src/xvitext.p8 | doctext: numbered lines, horizontal windows, normalization, disk I/O |
-| src/buffer.p8 | Common buffer interface, marks, change tracking, searches, undo metadata |
-| src/gapbuffer.p8 | Contiguous store merged into buffer |
-| src/fastmem.p8 | Native scan helpers |
-| src/cx16 | ISO/ASCII X16 renderer, cursor, keyboard and disk helpers |
-| src/vtui | PETSCII/VTUI X16 frontend, binary, bindings and charset patch |
-| src/xvi.p8 | PETSCII entrypoint importing the shared src/xvi2.p8 command engine |
-| t | TAP programs, wrappers, adapters, runners |
-| samples | Text examples/fixtures |
-| attic | Historical material excluded from active build |
+| src/xvi2.p8 | Shared command engine, startup, rendering and save orchestration |
+| src/xvi.p8 | PETSCII entrypoint selecting the VTUI frontend |
+| src/xvitext.p8 | doctext: numbered lines, horizontal windows, normalization and disk I/O |
+| src/bankstore.p8 | Active buffer: wide logical gap store, marks, scans and chunk staging |
+| src/cx16/bankram.p8 | Installed-bank detection and native bank-window transport |
+| src/buffer.p8, src/gapbuffer.p8 | Separate legacy contiguous buffer/undo library; not the active editor store |
+| src/fastmem.p8 | Native byte scan helpers |
+| src/cx16/xvi_platform.p8 | ISO/ASCII renderer, cursor, keyboard and disk helpers |
+| src/vtui | PETSCII frontend, maintained binary, modern bindings and charset patch |
+| t/support/bankram.p8 | VM-only test transport |
+| attic | Historical screen-as-document editor and binaries |
 
-Keys flow through `plat.getkey()`, editor dispatch, document operations, and platform redraw. `view.CURR_TOP_LINE` tracks vertical position; `doctext.first_col` tracks horizontal position.
+Keys flow through platform input, the editor dispatcher, document operations and
+redraw. view.CURR_TOP_LINE and doctext.first_col track vertical/horizontal
+positions. Editor flags.UNSAVED and store modified are separate layer state.
 
-INSERT/REPLACE run inside dispatcher loops. Their separately named mode-handler functions are empty. Editor `flags.UNSAVED` and store `modified` are separate layer state.
+## Active buffer coordinates
 
-## Buffer coordinates
-Offsets are zero-based logical bytes excluding the gap. Document lines are one-based. `NONE=$ffff` is no result; four tracked marks are available. Current `PAGED=false`.
+Logical offsets are zero-based signed 32-bit long values, excluding the gap.
+Document lines are one-based long values. NONE=-1 is no result; PAGED=true.
+Capacity, text length, gap position/size and four marks are wide. Native window
+addresses, staging counts and chunk indices remain bounded uword values.
 
-Core routines:
+The gap begins at gappos and has gapsize bytes. Logical bytes before it map
+directly; later bytes map to position+gapsize. Text length plus gapsize equals
+capacity. Banks 0–3 are reserved; logical byte zero is bank 4 at $a000.
 
-| Group | Operations |
+| Group | Active operations |
 |---|---|
 | Lifecycle | init, clear, loaded, length, free |
-| Read/update | get, set, copy_out, copy_line |
-| Insertion/deletion | insert_char, insert_bytes, insert, delete_char, delete_range, delete_nchar |
-| Bulk transfer | read_room, read_done, chunks, chunk |
-| Search | find_next, find_prev, match_at, find_bytes, find_bytes_prev |
-| Lines | line_start, line_end, next_line, prev_line, line_offset, line_number |
-| Marks/changes | set_mark, get_mark, change_reset, change counters/ranges |
+| Bytes | get, set, copy_out, insert_char, insert_bytes, insert, delete_char, delete_range, delete_nchar |
+| Transfers | read_room/read_done, chunks/chunk, move_gap |
+| Search | find_next, find_prev, match_at |
+| Lines | line_start, line_end, next_line, prev_line, line_number |
+| State | set_mark, get_mark, change_reset, change counters/ranges, check |
 | Copy | yank, put |
-| Undo | undo_init, undo_clear, undo_mark, undo_bytes, can_undo, undo |
-| Diagnostics | gap_position, scramble_gap, check |
 
-Respect return values for capacity failures and NONE results. Do not keep store pointers across mutation.
+Do not retain staging pointers over another store call. ROM disk operations
+receive main-RAM staging pointers, never bank-window pointers. Native transfers
+restore the previous bank and interrupt flags. See [banked RAM](Banked-RAM).
 
-The gap occupies all free memory; its end is inclusive. Gap size equals end minus start plus one. Text length plus gap size equals capacity. Logical gap position equals gap start minus RAM start. Empty gaps have end immediately before start.
+Marks adjust on insertion/deletion. Change counters invalidate document caches.
+The 1,024-byte yank buffer remains separate and survives clearing a document.
+No active banked-store undo API is connected to editor commands. Legacy undo
+APIs remain tested separately; they do not establish editor undo support.
 
-Marks adjust on insertion/deletion. Change counters invalidate document position caches.
+## Document and display
 
-## Document interface
-doctext provides init, clear, pos, length, fetch, commit, insert_at, delete_at, delete_to_end, insert_empty, delete, yank, has_yank, put, load, clean, save.
+doctext provides init, clear, pos, length, fetch, commit, insert_at, delete_at,
+delete_to_end, insert_empty, delete, yank, has_yank, put, load, clean and save.
+fetch returns a padded 76-column window. commit preserves hidden suffixes.
+clear establishes one empty line while retaining yank contents. File transfers
+use 512-byte chunks. See [files and text format](Files-and-Text-Format).
 
-fetch gives a padded window; commit writes it back. Direct insert/delete methods preserve off-screen text. clear retains yank contents and establishes one empty line.
+plat.PETSCII selects normalization and line separators. command_key normalizes
+command letters; raw getkey retains inserted bytes. show_text separates document
+bytes from canonical UI strings. VTUI remains at $8800..$8c14 with BSS following;
+its historical $6800 document arena is removed. No document is rebuilt from VRAM.
 
-## Unconnected facilities
-Store undo is a bounded single-change log with grouping and reversal/redo; undo_lost reports overflow. The editor does not allocate/connect it to user commands. sync/recover hooks do not establish crash recovery.
-
-Comments mention a page store, but no active pagestore implementation is present. New X16 frontends implement the current plat/cursor and memory bindings; new stores must fulfill the buffer interface. Cross-platform work belongs in [p8vi](https://github.com/retrodores/p8vi).
-
-
-
-## Encoding and memory selection
-plat.PETSCII selects document normalization and line separators. command_key
-normalizes command letters; raw getkey keeps inserted text in the selected
-encoding. show_text draws document bytes separately from canonical UI strings.
-
-XVI2 uses program-end-to-$9f00 text memory. XVI reserves $6800..$87ff for 8 KiB of
-text and embeds the maintained VTUI binary at $8800..$8c14. Its compiler BSS
-follows the binary. No saved document is reconstructed from VRAM.
+Cross-platform development belongs in [p8vi](https://github.com/retrodores/p8vi).
 
 ---
-Documented 14 November 2026 against [49ca6b8](https://github.com/retrodores/XVI/commit/49ca6b894a8933004441a9372ed1bfd5a82d3ac4). [Source reference](https://github.com/retrodores/XVI/blob/49ca6b894a8933004441a9372ed1bfd5a82d3ac4/src/buffer.p8).
+Documented 15 November 2026 against [5c4426f](https://github.com/retrodores/XVI/commit/5c4426fcd688c66561f7d46917911a73050d8a2e).

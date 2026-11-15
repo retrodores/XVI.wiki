@@ -13,7 +13,7 @@ rectangles. The yank storage is 1,024 bytes, with at most 1,023 copied bytes.
 | CRLF/LF/CR input | Normalize to LF | Normalize to CR |
 | Other non-ASCII bytes | Replace with spaces | Preserve |
 | File control bytes | Normalize unsupported bytes | Preserve; display as spaces |
-| Document memory | Program end to $9f00 | Fixed 8 KiB at $6800..$87ff |
+| Document memory | Detected banks 4 through last | Same |
 
 Loading removes one final separator; saving appends one separator. This is a
 text-editor convention, not a promise of byte-identical newline formatting.
@@ -21,8 +21,7 @@ Stored glyph bytes are distinct from screen codes; PETSCII save never scans
 the screen.
 
 The native VTUI suite saves/reloads 202 lines and checks off-screen glyph bytes,
-yank/paste and horizontal windows. Its 8 KiB capacity is independent of the
-56-row display. It is not yet banked-RAM storage.
+yank/paste and horizontal windows. Both native banked suites additionally verify full-capacity save/reload and more than 65,535 lines. Capacity is independent of the 56-row display: 480 KiB on 512 KiB hardware or 2,016 KiB on 2 MiB hardware. See [banked RAM](Banked-RAM).
 
 ## Save handling
 
@@ -41,4 +40,4 @@ bounded command/path interface.
 For cross-platform vi work, use [p8vi](https://github.com/retrodores/p8vi).
 
 ---
-Documented 14 November 2026 against [49ca6b8](https://github.com/retrodores/XVI/commit/49ca6b894a8933004441a9372ed1bfd5a82d3ac4). [Source reference](https://github.com/retrodores/XVI/blob/49ca6b894a8933004441a9372ed1bfd5a82d3ac4/src/xvitext.p8).
+Documented 15 November 2026 against [5c4426f](https://github.com/retrodores/XVI/commit/5c4426fcd688c66561f7d46917911a73050d8a2e). [Source reference](https://github.com/retrodores/XVI/blob/5c4426fcd688c66561f7d46917911a73050d8a2e/src/xvitext.p8).

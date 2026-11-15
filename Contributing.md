@@ -7,7 +7,7 @@ Read README.md, BUILDING.md, relevant source, and t/AGENTS.md. Shared document/b
 2. Reproduce a defect with a small input and exact keys.
 3. Add a behavioral regression when needed.
 4. Build XVI2 and XVI/VTUI with the pinned compiler.
-5. Run all five wrappers with x16emu configured.
+5. Run all seven wrappers, and repeat native suites with X16_RAM_KB=2048 with x16emu configured.
 6. Perform relevant interactive UI/disk checks.
 7. Update CHANGELOG and affected documentation.
 
@@ -33,4 +33,4 @@ Keep sidebar links and source revision references current. Verify commands again
 
 
 ---
-Documented 14 November 2026 against [49ca6b8](https://github.com/retrodores/XVI/commit/49ca6b894a8933004441a9372ed1bfd5a82d3ac4). [Source reference](https://github.com/retrodores/XVI/blob/49ca6b894a8933004441a9372ed1bfd5a82d3ac4/t/AGENTS.md).
+Documented 15 November 2026 against [5c4426f](https://github.com/retrodores/XVI/commit/5c4426fcd688c66561f7d46917911a73050d8a2e). [Source reference](https://github.com/retrodores/XVI/blob/5c4426fcd688c66561f7d46917911a73050d8a2e/t/AGENTS.md).

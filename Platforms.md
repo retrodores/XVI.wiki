@@ -11,7 +11,7 @@ see [p8vi](https://github.com/retrodores/p8vi).
 | Output | xvi2.prg | xvi.prg |
 | Text | ISO/ASCII | PETSCII |
 | Display | X16 text/VERA routines | Maintained VTUI binary |
-| Document | Gap buffer | Gap buffer, 8 KiB |
+| Document | Detected banked gap buffer | Same |
 | Geometry | 80 columns, 76 text columns, 56 text rows | Same |
 | Commands | Shared engine | Shared engine |
 
@@ -28,4 +28,6 @@ src/xvi.p8 shares XVI2's command/document engine and selects src/vtui modules.
 See [VTUI XVI](VTUI-XVI) and [binary interface](VTUI-Interface).
 
 ---
-Documented 14 November 2026 against [49ca6b8](https://github.com/retrodores/XVI/commit/49ca6b894a8933004441a9372ed1bfd5a82d3ac4). [Source reference](https://github.com/retrodores/XVI/blob/49ca6b894a8933004441a9372ed1bfd5a82d3ac4/src/cx16/xvi_platform.p8).
+Documented 15 November 2026 against [5c4426f](https://github.com/retrodores/XVI/commit/5c4426fcd688c66561f7d46917911a73050d8a2e). [Source reference](https://github.com/retrodores/XVI/blob/5c4426fcd688c66561f7d46917911a73050d8a2e/src/cx16/xvi_platform.p8).
+
+Both detect installed RAM, reserving banks 0–3. Capacity is 480 KiB on 512 KiB machines or 2,016 KiB on 2 MiB machines; see [banked RAM](Banked-RAM).

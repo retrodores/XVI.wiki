@@ -5,7 +5,7 @@ Single-document editing with panned long lines is implemented: ISO/ASCII in XVI2
 
 Return opens a new blank line below and enters replace mode. It does not generally split the current line. Save-and-quit can exit after write failure; separate save and quit.
 
-The fixed memory store limits capacity. Save-time .swp handling is not completed crash recovery.
+The detected banked store remains finite: 480 KiB on a stock machine, 2,016 KiB with full RAM. Large gap moves and scans are linear. Save-time .swp handling is not completed crash recovery.
 
 ## Common problems
 
@@ -24,10 +24,10 @@ The fixed memory store limits capacity. Save-time .swp handling is not completed
 
 If saving failed, preserve and inspect the current filename and .swp before retrying. A displayed screen does not prove disk contents; reopen a copy.
 
-The source takes precedence over historical quick-help wording. Fixed “76-column maximum” statements are stale: 76 is the X16 viewport width. XVI/VTUI has an explicit 8 KiB text arena. Historical comments and attic files do not establish supported platforms or features.
+The source takes precedence over historical quick-help wording. Fixed “76-column maximum” statements are stale: 76 is the X16 viewport width. Both frontends use detected banked RAM; neither is restricted to an 8 KiB text arena. Line numbers beyond 9,999 appear as #### in the four-column gutter, with full values in the footer. Historical comments and attic files do not establish supported platforms or features.
 
 
 For our cross-platform vi clone, use [p8vi](https://github.com/retrodores/p8vi).
 
 ---
-Documented 14 November 2026 against [49ca6b8](https://github.com/retrodores/XVI/commit/49ca6b894a8933004441a9372ed1bfd5a82d3ac4). [Source reference](https://github.com/retrodores/XVI/blob/49ca6b894a8933004441a9372ed1bfd5a82d3ac4/src/xvi2.p8).
+Documented 15 November 2026 against [5c4426f](https://github.com/retrodores/XVI/commit/5c4426fcd688c66561f7d46917911a73050d8a2e). [Source reference](https://github.com/retrodores/XVI/blob/5c4426fcd688c66561f7d46917911a73050d8a2e/src/xvi2.p8).

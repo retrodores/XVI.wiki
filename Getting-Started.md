@@ -19,7 +19,7 @@ Use an emulator-accessible filesystem or disk for text files. A host Windows pat
 5. Check for a write error.
 6. Enter `:q`, then Return.
 
-The VTUI frontend uses the same command engine, with PETSCII input preserved during editing. See [VTUI XVI](VTUI-XVI) for its encoding and 8 KiB text limit.
+The VTUI frontend uses the same command engine, with PETSCII input preserved during editing. See [VTUI XVI](VTUI-XVI) for its encoding and detected banked-RAM capacity.
 
 ## Open and edit
 Use `:e hello.txt` to load an existing file. Normal open refuses to replace dirty content. Save first; use forced open only if discarding content is intentional.
@@ -38,4 +38,4 @@ New buffers have no filename. First use `:w filename`; later `:w` saves to that 
 
 
 ---
-Documented 14 November 2026 against [49ca6b8](https://github.com/retrodores/XVI/commit/49ca6b894a8933004441a9372ed1bfd5a82d3ac4). [Source reference](https://github.com/retrodores/XVI/blob/49ca6b894a8933004441a9372ed1bfd5a82d3ac4/README.md).
+Documented 15 November 2026 against [5c4426f](https://github.com/retrodores/XVI/commit/5c4426fcd688c66561f7d46917911a73050d8a2e). [Source reference](https://github.com/retrodores/XVI/blob/5c4426fcd688c66561f7d46917911a73050d8a2e/README.md).
