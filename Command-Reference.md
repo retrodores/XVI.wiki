@@ -1,3 +1,5 @@
+> **Historical documentation:** this page describes the gap-buffer experiment, reverted on November 16, 2026. It no longer describes the active editors. See [restored baselines](Restored-Baselines) for the current source and binary provenance.
+
 # Command reference
 
 Keys are case-sensitive. This reference describes the dispatcher in `src/xvi2.p8`, not generic Vim behavior.

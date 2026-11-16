@@ -1,3 +1,5 @@
+> **Historical documentation:** this page describes the gap-buffer experiment, reverted on November 16, 2026. It no longer describes the active editors. See [restored baselines](Restored-Baselines) for the current source and binary provenance.
+
 # Downloads and CI
 
 The [Build workflow](https://github.com/retrodores/XVI/actions/workflows/build.yml)

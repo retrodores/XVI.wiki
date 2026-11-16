@@ -1,3 +1,5 @@
+> **Historical documentation:** this page describes the gap-buffer experiment, reverted on November 16, 2026. It no longer describes the active editors. See [restored baselines](Restored-Baselines) for the current source and binary provenance.
+
 # XVI: PETSCII / VTUI editor for Commander X16
 
 The original is preserved in `attic/xvi.p8`, its separate binding in

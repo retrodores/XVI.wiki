@@ -1,3 +1,5 @@
+> **Historical documentation:** this page describes the gap-buffer experiment, reverted on November 16, 2026. It no longer describes the active editors. See [restored baselines](Restored-Baselines) for the current source and binary provenance.
+
 # Files and text format
 
 Both X16 frontends keep one active document in a RAM gap buffer, with a 76-column

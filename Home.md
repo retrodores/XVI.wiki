@@ -1,33 +1,18 @@
-# XVI2
-XVI2 is a vi-style text editor written in Prog8 for the **Commander X16**. It has modal editing, file loading/saving, line copy/paste, and horizontal panning. XVI2 is the ISO/ASCII frontend; the restored XVI uses PETSCII/VTUI with the shared detected banked-RAM gap buffer, replacing the historical screen-only document.
+# XVI2 and original XVI / VTUI
 
-For our Prog8 vi clone focused on cross-platform use, see [p8vi](https://github.com/retrodores/p8vi). This repository now focuses on X16.
+The active repository has been restored to its historical implementations:
 
-The default XVI2 splash identifies it as **2.0.RC-0**; older help calls it pre-alpha. Treat it as development software rather than a completed Vim implementation.
+- **XVI2:** byte-identical source from `47d6569`, immediately before the gap-buffer merge.
+- **XVI / VTUI:** untouched original source and original VTUI binaries, recovered from the attic.
 
-Both frontends provide 480 KiB of document capacity with 512 KiB installed, or 2,016 KiB with 2 MiB installed. Offsets and line numbers are 32-bit. See [banked RAM](Banked-RAM) for allocation and limits.
+The gap-buffer engine, banked text store and later display rewrites are no longer active.
+The November 15–16 experimental prerelease PRGs are not builds of this restored tree.
 
-## User guide
-- [Getting started](Getting-Started)
-- [Command reference](Command-Reference)
-- [Files and text format](Files-and-Text-Format)
-- [X16 frontends](Platforms)
-- [PETSCII / VTUI XVI](VTUI-XVI)
-- [VTUI binary interface](VTUI-Interface)
-- [Limitations and troubleshooting](Limitations-and-Troubleshooting)
+[Restored baselines and provenance](Restored-Baselines) explains the exact files and limitations.
+[Building](Building) documents the tested Prog8 12.0.1 build for XVI2 and archival VTUI PRG recovery.
+Older wiki pages are marked historical; their feature and capacity claims do not apply to the restored editors.
 
-## Developer guide
-- [Building](Building)
-- [Downloads and CI](Downloads-and-CI)
-- [Detected banked RAM](Banked-RAM)
-- [Architecture and APIs](Architecture-and-APIs)
-- [Testing](Testing)
-- [Contributing](Contributing)
+The original VTUI source is deliberately unmodified. Its older archived executable predates that source;
+we do not claim it is a fresh build of it.
 
-The wiki follows the implementation, including differences from Vim. Editor undo and search are not connected; save-and-quit has safety limitations documented in the command reference.
-
-[Repository](https://github.com/retrodores/XVI) · [P8UG](https://p8ug.org/) · [Prog8 documentation](https://prog8.readthedocs.io/)
-
-
----
-Documented 15 November 2026 against [5c4426f](https://github.com/retrodores/XVI/commit/5c4426fcd688c66561f7d46917911a73050d8a2e). [Source reference](https://github.com/retrodores/XVI/blob/5c4426fcd688c66561f7d46917911a73050d8a2e/README.md).
+For our cross-platform Prog8 vi clone, use [p8vi](https://github.com/retrodores/p8vi).

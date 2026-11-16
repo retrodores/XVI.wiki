@@ -1,3 +1,5 @@
+> **Historical documentation:** this page describes the gap-buffer experiment, reverted on November 16, 2026. It no longer describes the active editors. See [restored baselines](Restored-Baselines) for the current source and binary provenance.
+
 # Contributing
 
 Read README.md, BUILDING.md, relevant source, and t/AGENTS.md. Shared document/buffer work belongs in shared modules; screen, keys, disk and CPU details belong in platform modules.
