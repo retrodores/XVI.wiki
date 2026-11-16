@@ -13,6 +13,9 @@ see [p8vi](https://github.com/retrodores/p8vi).
 | Display | X16 text/VERA routines | Maintained VTUI binary |
 | Document | Detected banked gap buffer | Same |
 | Geometry | 80 columns, 76 text columns, 56 text rows | Same |
+| Style | Blue canvas, line-number gutter | Original green surround, black frame, gray/blue interior |
+| Text origin | Column 4, row 2 | Column 2, row 2 |
+| Status row | 59 | 58, on lower frame |
 | Commands | Shared engine | Shared engine |
 
 Both use X16 Escape, cursor keys and ROM/DOS services. VTUI command letters/UI

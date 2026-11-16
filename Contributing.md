@@ -7,7 +7,7 @@ Read README.md, BUILDING.md, relevant source, and t/AGENTS.md. Shared document/b
 2. Reproduce a defect with a small input and exact keys.
 3. Add a behavioral regression when needed.
 4. Build XVI2 and XVI/VTUI with the pinned compiler.
-5. Run all seven wrappers, and repeat native suites with X16_RAM_KB=2048 with x16emu configured.
+5. Run all nine wrappers, and repeat native suites with X16_RAM_KB=2048 with x16emu configured.
 6. Perform relevant interactive UI/disk checks.
 7. Update CHANGELOG and affected documentation.
 

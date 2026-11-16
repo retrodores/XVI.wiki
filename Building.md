@@ -58,9 +58,9 @@ Make also provides `run`, `br` (build/run), `debug`, `trace`, and `clean`. Set `
 
 ## CI and draft releases
 
-The workflow builds both X16 frontend artifacts on Ubuntu 24.04 using Java 21, 64tass and the checksum-verified BETA3 JAR. It runs on master pushes, pull requests, manual dispatch and `draft-*` tags.
+The workflow builds both X16 frontend artifacts on Ubuntu 24.04 using Java 21, 64tass and the checksum-verified BETA3 JAR. It runs on master pushes, pull requests, manual dispatch and `draft-*` / `prerelease-*` tags.
 
-A pushed `draft-*` tag creates a draft prerelease after both X16 frontend builds and test backends pass. Assets are `XVI2-X16.PRG`, `XVI-VTUI-X16.PRG`, and `SHA256SUMS.txt`. No C64 binary is built or packaged. Artifacts are `xvi2-cx16-prog8-14.0-BETA3` and `xvi-cx16-prog8-14.0-BETA3`.
+A pushed `draft-*` tag creates a draft prerelease after both X16 frontend builds and test backends pass. A `prerelease-*` tag publishes a public test release after the same checks. Assets are just `XVI2-X16.PRG` and `XVI-VTUI-X16.PRG`. No C64 binary is built or packaged. Artifacts are `xvi2-cx16-prog8-14.0-BETA3` and `xvi-cx16-prog8-14.0-BETA3`.
 
 ## Automated tests
 
@@ -72,11 +72,11 @@ export X16ROM=/absolute/path/rom.bin
 JAR=/absolute/path/prog8c-14.0-BETA3-all.jar prove -v t/*.t
 ```
 
-Use x16emu r49 and its matching ROM. Install Java 21, 64tass, Perl/prove, Python 3 and SDL2 runtime. Without the emulator variables, the five native X16 wrappers skip locally; VM wrappers still run. CI explicitly requires VM and native X16 execution, with 512 KiB and 2 MiB RAM. Set `X16_RAM_KB=2048` to repeat native tests locally with full RAM.
+Use x16emu r49 and its matching ROM. Install Java 21, 64tass, Perl/prove, Python 3 and SDL2 runtime. Without the emulator variables, the seven native X16 wrappers skip locally; VM wrappers still run. CI explicitly requires VM and native X16 execution, with 512 KiB and 2 MiB RAM. Set `X16_RAM_KB=2048` to repeat native tests locally with full RAM.
 
 The suites import unchanged production buffer/document modules. VM tests use existing portable scan branches through test-only adapters; native X16 tests use the X16 helpers and testbench protocol. Assertions execute in Prog8 and emit TAP to prove.
 
-Coverage includes gap movement/capacity, page-boundary scans, marks, undo/redo APIs, line operations, yank/paste, horizontal windows and line-ending normalization. The PETSCII suite also verifies a 202-line native file round-trip and VTUI rendering. The banked suites verify full-capacity ISO and PETSCII disk round-trips, cross-bank edits and more than 65,535 lines. Full interactive editor sessions remain outside these suites. Compilation errors, crashes, missing plans/completion and timeouts fail. See `t/AGENTS.md`.
+Coverage includes gap movement/capacity, page-boundary scans, marks, undo/redo APIs, line operations, yank/paste, horizontal windows and line-ending normalization. The PETSCII suite also verifies a 202-line native file round-trip and VTUI rendering. The banked suites verify full-capacity ISO and PETSCII disk round-trips, cross-bank edits and more than 65,535 lines. Native display suites also check all visible color cells, full-row clearing and bounded viewport scrolling. Full interactive editor sessions remain outside these suites. Compilation errors, crashes, missing plans/completion and timeouts fail. See `t/AGENTS.md`.
 
 ---
-Documented 15 November 2026 against [5c4426f](https://github.com/retrodores/XVI/commit/5c4426fcd688c66561f7d46917911a73050d8a2e).
+Updated for [display-fix commit 2e079cb](https://github.com/retrodores/XVI/commit/2e079cbbbae754736530b0edeff9e4ddaf7c6f87).

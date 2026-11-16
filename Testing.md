@@ -9,6 +9,7 @@ modules are imported unchanged by test programs.
 | 03-x16-gapbuffer.t, 04-x16-document.t | Native X16 buffer/ISO document |
 | 05-vtui-document.t | Native X16 PETSCII document and VTUI binary |
 | 06-banked-document.t, 07-vtui-banked-document.t | Full-capacity banked ISO/PETSCII document and disk I/O |
+| 08-x16-display.t, 09-vtui-display.t | Full canvas palette, viewport-edge clearing and bounded scrolling |
 
 ## Run all tests
 
@@ -21,7 +22,7 @@ export X16ROM=/absolute/path/rom.bin
 JAR=/absolute/path/prog8c-14.0-BETA3-all.jar prove -v t/*.t
 ```
 
-Without emulator variables the five native wrappers skip locally. VM tests
+Without emulator variables the seven native wrappers skip locally. VM tests
 still run. CI explicitly requires VM plus native X16 at 512 KiB and 2 MiB. Repeat native suites locally with X16_RAM_KB=2048. C64/VICE runners are removed.
 
 Each emulator execution has a fresh temporary HostFS directory. The runner
@@ -43,7 +44,7 @@ Full-capacity ISO and PETSCII disk round-trips, cross-bank gap movement, overflo
 ## Verified snapshot
 
 At source commit 5c4426f, all seven wrappers passed with 512 KiB (191 assertions,
-including the two VM suites). All five native wrappers also passed with 2 MiB
+including the two VM suites). All seven native wrappers also passed with 2 MiB
 (126 assertions). Both editor PRGs compiled with pinned BETA3 and -noopt; the
 VTUI binary rebuilt byte-for-byte. These results do not establish full
 interactive-session coverage.
@@ -65,3 +66,5 @@ mode, panning, expected/actual result and recovery behavior.
 
 ---
 Documented 15 November 2026 against [5c4426f](https://github.com/retrodores/XVI/commit/5c4426fcd688c66561f7d46917911a73050d8a2e). [Source reference](https://github.com/retrodores/XVI/blob/5c4426fcd688c66561f7d46917911a73050d8a2e/t/AGENTS.md).
+
+Display-fix validation: all nine wrappers passed locally (213 assertions). Both full editor PRGs were also inspected after normal ROM boot, loading a 100-line file and scrolling through it. These visual checks supplement the native frontend tests.
